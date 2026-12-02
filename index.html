@@ -36,7 +36,7 @@ window.toggleTheme=()=>{const t=document.documentElement.dataset.theme==='scuro'
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 fetch('dati/feed.json',{cache:'no-cache'}).then(r=>r.json()).then(f=>{
  const it=(f.items||[]).slice(0,6);if(!it.length)return;
- const nomi={youtube:'YouTube',substack:'Substack'};
+ const nomi={youtube:'YouTube',substack:'Substack',instagram:'Instagram',tiktok:'TikTok',x:'X',facebook:'Facebook',threads:'Threads'};
  document.getElementById('feed').innerHTML=it.map(i=>`<a class="fcard" href="${esc(i.url)}" target="_blank" rel="noopener">
   ${i.thumb?`<div class="fimg"><img src="${esc(i.thumb)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></div>`:''}
   <div class="fbody"><div class="label">${esc(nomi[i.src]||i.src)} · ${esc(i.kind||'')} · ${new Date(i.date).toLocaleDateString('it-IT',{day:'numeric',month:'short'})}</div>

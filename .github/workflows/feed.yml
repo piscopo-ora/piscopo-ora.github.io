@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/feed.py", ".github/workflows/feed.yml"]
+    paths: ["scripts/feed.py", ".github/workflows/feed.yml", "dati/manuali.json"]
 
 permissions:
   contents: write

@@ -12,3 +12,5 @@ Sito personale di Vincenzo Claudio Piscopo: dati e fonti dietro ai video.
 Nuova dashboard: crea la cartella, copia il template, scrivi `data.json` (formato di esempio, con dati finti, in `dati/_esempio-data.json`), aggiungi una voce in `dati/index.json`.
 
 - Dopo una modifica a `assets/site.css` o `assets/dashboard.js`, aggiorna il numero di versione (`?v=...`) nei link di `index.html`, `dati/_template.html` e delle pagine in `dati/`, così i browser non usano la copia vecchia.
+
+- Ultimi contenuti in home: `dati/feed.json`, scritto ogni ora dal bot (`scripts/feed.py`) unendo feed YouTube, feed Substack e `dati/manuali.json` (caroselli, post X, Note Substack, post IG/TikTok: una voce per ogni pubblicazione). Miniature dei contenuti manuali in `assets/feed/` (non in `assets/social/`, che viene svuotata).

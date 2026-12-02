@@ -1,0 +1,4 @@
+{
+ "_nota": "Contenuti aggiunti a mano. Campi: src (instagram, tiktok, x, substack, youtube, facebook, threads), kind (Carosello, Post, Nota, Reel…), title, url, date (ISO, es. 2026-11-30T12:00:00Z), thumb (URL immagine, copia fissa in assets/feed/, non in assets/social/ che viene svuotata), text. Il bot li unisce ai feed ogni ora.",
+ "items": []
+}

@@ -17,6 +17,8 @@ FEEDS = {
 }
 PER_SOURCE = 6
 OUT = Path(__file__).resolve().parent.parent / "dati" / "feed.json"
+# Contenuti aggiunti a mano (caroselli, post X, Note Substack, post IG/TikTok…)
+MANUALI = OUT.parent / "manuali.json"
 NS = {
     "a": "http://www.w3.org/2005/Atom",
     "yt": "http://www.youtube.com/xml/schemas/2015",
@@ -106,6 +108,14 @@ def main(local=None):
             got = [i for i in old if i.get("src") == src]
         got.sort(key=lambda i: i["date"], reverse=True)
         items += got[:PER_SOURCE]
+    try:
+        manuali = json.loads(MANUALI.read_text(encoding="utf-8")).get("items", [])
+    except Exception as ex:
+        manuali = []
+        if MANUALI.exists():
+            errors.append(f"manuali.json: {ex}")
+    visti = {i["url"] for i in items}
+    items += [i for i in manuali if i.get("url") and i.get("date") and i["url"] not in visti]
     items.sort(key=lambda i: i["date"], reverse=True)
     if items == old:
         print("Nessun contenuto nuovo.")
